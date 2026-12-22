@@ -1,0 +1,77 @@
+#ifndef PARKING_H
+#define PARKING_H
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <time.h>
+
+#define MAX_SLOTS 20
+#define MAX_RECORDS 100
+#define DATA_FILE "parking_records.txt"
+
+// Union to store alternative vehicle identification details
+// Demonstrates shared memory usage with a type tag
+typedef union {
+    char regNumber[20];   // Tag 1: Standard Vehicle Registration Number
+    char passID[20];      // Tag 2: Monthly Parking Pass ID
+} VehicleID;
+
+// Structure 1: Vehicle
+typedef struct {
+    int idType;           // 1 = Registration Number, 2 = Parking Pass ID
+    VehicleID id;         // Union member
+    int vehicleType;      // 1 = Bike, 2 = Car, 3 = EV
+    char ownerName[40];
+} Vehicle;
+
+// Structure 2: ParkingSlot
+typedef struct {
+    int slotNumber;
+    int slotType;         // 1 = Bike, 2 = Car, 3 = EV
+    int isOccupied;       // 0 = Vacant, 1 = Occupied
+    Vehicle parkedVehicle;
+    time_t entryTime;
+} ParkingSlot;
+
+// Structure 3: ParkingRecord (for entry/exit history & billing)
+typedef struct {
+    int recordID;
+    int slotNumber;
+    int idType;
+    char identifier[20];
+    int vehicleType;
+    char ownerName[40];
+    time_t entryTime;
+    time_t exitTime;
+    double durationHours;
+    double fee;
+    int isActive;         // 1 = Currently Parked, 0 = Exited
+} ParkingRecord;
+
+// extern global configuration shared across source files
+extern const double hourlyRateBike;
+extern const double hourlyRateCar;
+extern const double hourlyRateEV;
+extern int totalSlots;
+
+// Shared state arrays
+extern ParkingSlot slots[MAX_SLOTS];
+extern ParkingRecord records[MAX_RECORDS];
+extern int recordCount;
+
+// Member 1 Functions (entry_module.c)
+void initSlots(void);
+int allocateSlot(ParkingSlot *slotArray, int vehicleType);
+void vehicleEntry(ParkingSlot *slotArray, ParkingRecord *recArray, int *count);
+void displaySlots(const ParkingSlot *slotArray);
+void demonstrateUnionMemory(void);
+
+// Member 2 Functions (exit_module.c)
+double calculateParkingFee(int vehicleType, int idType, double durationHours);
+void vehicleExit(ParkingSlot *slotArray, ParkingRecord *recArray, int count);
+void generateReport(const ParkingRecord *recArray, int count);
+void saveParkingData(const ParkingRecord *recArray, int count);
+void loadParkingData(ParkingSlot *slotArray, ParkingRecord *recArray, int *count);
+
+#endif
