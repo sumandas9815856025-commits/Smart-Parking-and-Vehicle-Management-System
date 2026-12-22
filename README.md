@@ -1,16 +1,27 @@
-🚗 Smart Parking and Vehicle Management SystemA modular, menu-driven console application written in C that simulates a real-world parking management system. It supports typed parking slot allocation (Bike, Car, EV), dual vehicle identification (Registration Number vs. Prepaid Pass ID via a union), automated duration-based fee calculation, real-time occupancy monitoring, and persistent file storage.📋 Table of ContentsProblem StatementUnique FeaturesTeam & Module SplitC Concepts ImplementedProject StructureAlgorithm OverviewHow to Compile and RunSample WorkflowScreenshotsSubmission Links🎯 Problem StatementManual parking management in colleges, malls, and residential complexes often leads to slot misallocation, congestion, lost parking slips, and billing errors. This project solves these problems by providing an automated, reliable C console application that:Registers incoming vehicles and allocates the nearest vacant slot matching the vehicle type.Monitors live parking occupancy and vacant slot counts.Computes accurate parking fees upon exit based on duration and vehicle category.Generates detailed entry/exit and revenue reports.Persists all records to disk using file handling so data is preserved across program restarts.✨ Unique FeaturesTyped Slot Zoning: Automatically categorizes 20 slots into dedicated zones:Slots 1–6: Two-Wheelers / Bikes (Rs. 20/hr)Slots 7–16: Four-Wheelers / Cars (Rs. 50/hr)Slots 17–20: Electric Vehicles / EVs (Rs. 40/hr)Dual Identification with Union (VehicleID): Supports both standard hourly visitors (Vehicle Registration Number) and prepaid monthly pass holders (Pass ID). Pass holders are automatically exempted from hourly exit fees.Simulated Duration Option: During vehicle exit, users can choose to use the actual elapsed time or enter simulated hours for quick live demonstration and testing.Persistent File Storage: Automatically saves and reloads active parked vehicles and historical records from parking_records.txt.Viva-Ready Union Memory Demo: Built-in menu option (Option 5) that demonstrates how a union shares memory among its members.👥 Team & Module SplitTo follow modular programming standards and properly demonstrate the extern storage class across multiple source files, the project is divided cleanly between 2 team members:MemberModule / FilesKey Responsibilities & FunctionsMember 1parking.hentry_module.cHeader definitions (struct, union, extern declarations), slot initialization, initSlots(), allocateSlot(), vehicleEntry(), displaySlots(), demonstrateUnionMemory()Member 2exit_module.cmain.cFee calculation, vehicle exit, file persistence, reporting, and main menu controller: calculateParkingFee(), vehicleExit(), generateReport(), saveParkingData(), loadParkingData(), main()🧠 C Concepts ImplementedAll mandatory C programming concepts required for Assignment 2 (U25RCSG01) are implemented:ConceptImplementation in ProjectArraysParkingSlot slots[MAX_SLOTS] for slot tracking and ParkingRecord records[MAX_RECORDS] for historyFunctions10+ modular user-defined functions distributed across entry_module.c and exit_module.cPointersPassing structures and arrays by reference (ParkingSlot *, ParkingRecord *, Vehicle *)StructuresThree defined structures: Vehicle, ParkingSlot, and ParkingRecordUnionVehicleID union storing either regNumber[20] or passID[20] with an idType tag indicatorFile PointersFILE * with fopen(), fprintf(), fscanf(), and fclose() on parking_records.txtStorage Classes• auto: Local variables for fee and slot calculations• register: Fast loop counters for slot searches and reports• static: Persistent totalParkingCount inside vehicleEntry()• extern: Shared hourly rates (hourlyRateBike, hourlyRateCar, hourlyRateEV) and totalSlots across .c files📁 Project Structuresmart-parking-system-c/
-├── README.md                 # Project documentation
-├── parking.h                 # Shared header (structs, union, extern declarations)
-├── entry_module.c            # Member 1: Slot allocation & vehicle entry module
-├── exit_module.c             # Member 2: Exit billing, reporting & file handling
-├── main.c                    # Member 2: Menu-driven controller
-├── parking_records.txt       # Auto-generated persistent data file
-├── index.html                # GitHub Pages landing page (optional)
-└── docs/
-    └── screenshots/          # Output screenshots for documentation & PPT
-🔄 Algorithm OverviewStart → Initialize parking slots (initSlots()).Load Data → Read existing records and restore active slot occupancy from parking_records.txt.Display Main Menu → Prompt user for choice (1–6):1. Vehicle Entry: Select vehicle type → Find first vacant slot → Input owner & ID (RegNo or PassID) → Mark slot occupied → Increment static counter → Save to file.2. Vehicle Exit: Enter slot number → Compute elapsed duration (or simulated hours) → Calculate fee (waived for Pass ID) → Free slot → Print receipt → Save to file.3. Display Live Slots: Print visual grid of Bike, Car, and EV slots ([FREE] / [OCC]).4. Generate Report: Display tabular entry/exit history, active vehicle count, and total revenue.5. Union Demo: Show shared-memory behavior of VehicleID.6. Save & Exit: Persist all data to parking_records.txt and terminate.⚙️ How to Compile and RunPrerequisitesGCC Compiler (MinGW on Windows, or built-in GCC on Linux/macOS) or Dev-C++Compilation (GCC Terminal)Clone the repository and navigate to the project folder:git clone https://github.com/<your-username>/smart-parking-system-c.git
-cd smart-parking-system-c
-Compile all three .c source files together:gcc main.c entry_module.c exit_module.c -o smart_parking
-Run the ApplicationLinux / macOS:./smart_parking
-Windows (Command Prompt / PowerShell):smart_parking.exe
-💡 Sample WorkflowSelect 1 to park a Car with Registration Number TN39AB1234 → Assigned Slot 7.Select 1 to park an EV with Pass ID PASS101 → Assigned Slot 17.Select 3 to view the live slot map showing occupied and vacant slots.Select 2 to exit Slot 7, enter 3 simulated hours → Fee calculated as 3 × Rs. 50 = Rs. 150.00.Select 4 to view the complete revenue and parking history report.📸 ScreenshotsAdd your output screenshots inside docs/screenshots/ and link them here:docs/screenshots/main_menu.png — Main Menudocs/screenshots/vehicle_entry.png — Vehicle Entry & Slot Allocationdocs/screenshots/live_slots.png — Live Parking Slot Statusdocs/screenshots/vehicle_exit.png — Exit Receipt & Fee Calculationdocs/screenshots/report.png — Revenue & Entry/Exit Report🔗 Submission LinksGitHub Repository: https://github.com/<your-username>/smart-parking-system-cGitHub Pages Site: https://<your-username>.github.io/smart-parking-system-c/Member 1 GitHub: @<Suman Das>Member 2 GitHub: @<>Developed for Course U25RCSG01 — C Programming Mini Project (Assignment 2).
+# Smart Parking and Vehicle Management System (C Mini-Project)
+
+**Course:** C Programming (U25RCSG01) — Assignment 2  
+**Project No:** 14  
+
+## Problem Statement
+A menu-driven console application in C to register vehicles, allocate type-specific parking slots (Bike, Car, EV), monitor live vacant spaces, calculate duration-based parking fees (supporting prepaid pass holders), and persist entry/exit records using file handling.
+
+## Key Features
+- **Typed Slot Zoning:** Dedicated slots for Bikes (1–6), Cars (7–16), and EVs (17–20).
+- **Dual Identification (Union):** Supports standard Registration Numbers and Monthly Pass IDs.
+- **Persistent File Storage:** Automatically saves and loads parking records from `parking_records.txt`.
+- **Multi-File Architecture:** Uses `extern` across `entry_module.c` and `exit_module.c`.
+
+## C Concepts Implemented
+- Arrays (`slots[MAX_SLOTS]`, `records[MAX_RECORDS]`)
+- Functions (Modular design across 2 `.c` files)
+- Pointers (Pass-by-reference for structs and arrays)
+- Structures (`Vehicle`, `ParkingSlot`, `ParkingRecord`)
+- Union (`VehicleID` with active tag indicator)
+- File Handling (`FILE *`, `fopen`, `fprintf`, `fscanf`, `fclose`)
+- Storage Classes (`auto`, `register`, `static`, `extern`)
+
+## How to Compile & Run
+```bash
+gcc main.c entry_module.c exit_module.c -o smart_parking
+./smart_parking
